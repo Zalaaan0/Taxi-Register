@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taxi Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Taxi Register</h1>
+      <p class="subtitle">Webes kliens az IIT Playground Taxi Regiszter API-hoz</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="neptun-panel" class="panel card">
+      <h2>Azonosítás</h2>
+      <p>A rendszer a Neptun kód alapján azonosít, az autó azonosítók átvitele URL query paraméterrel történik.</p>
+      <form id="neptun-form" class="form-grid">
+        <label for="neptun-input">Neptun kód</label>
+        <input type="text" id="neptun-input" name="neptun" maxlength="6" minlength="6" pattern="[A-Za-z0-9]{6}" placeholder="Pl: ABC123" required>
+        <button type="submit" class="primary-button">Belépés</button>
+      </form>
+      <p class="note">Ha a URL tartalmazza a <code>?neptun=</code> paramétert, a rendszer automatikusan betölti az adatokat.</p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="top-bar">
+        <div>
+          <h2 id="dashboard-title">Autó park kezelése</h2>
+          <p id="current-neptun">Neptun: <strong id="neptun-value"></strong></p>
+        </div>
+        <div class="switch-panel">
+          <input type="text" id="switch-neptun-input" maxlength="6" minlength="6" pattern="[A-Za-z0-9]{6}" placeholder="Új Neptun" aria-label="Neptun váltás">
+          <button id="switch-neptun-button" class="secondary-button">Váltás</button>
+          <button id="refresh-button" class="secondary-button">Frissítés</button>
+        </div>
+      </div>
+
+      <section class="panel split-grid">
+        <article class="card" id="list-section">
+          <h3>Autók listája</h3>
+          <div class="table-wrapper">
+            <table id="car-table" class="styled-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Márka</th>
+                  <th>Modell</th>
+                  <th>Üzemanyag</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="empty-list" class="note hidden">Nincs még autó ebben a Neptunhoz tartozó regiszterben.</p>
+        </article>
+
+        <article class="card" id="detail-section">
+          <h3>Autó részletei</h3>
+          <div id="detail-panel" class="detail-panel">
+            <p class="note">Jelöljön ki egy autót a listában a részletek megjelenítéséhez.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel card" id="form-section">
+        <h3 id="form-title">Új autó hozzáadása</h3>
+        <form id="car-form" class="form-grid">
+          <input type="hidden" id="car-id" name="id" value="0">
+
+          <label for="brand-input">Márka</label>
+          <select id="brand-input" name="brand" required></select>
+
+          <label for="model-input">Modell</label>
+          <input type="text" id="model-input" name="model" minlength="1" placeholder="Pl. Corolla" required>
+
+          <label for="owner-input">Tulajdonos</label>
+          <input type="text" id="owner-input" name="owner" placeholder="Pl. Kiss Péter" required>
+
+          <label for="commission-input">Üzembe helyezés dátuma</label>
+          <input type="date" id="commission-input" name="dayOfCommission" required>
+
+          <label for="electric-input">Elektromos</label>
+          <input type="checkbox" id="electric-input" name="electric">
+
+          <label for="fuel-input">Fogyasztás (l/100km)</label>
+          <input type="number" id="fuel-input" name="fuelUse" step="0.1" min="0" placeholder="0 ha elektromos" required>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-button">Mentés</button>
+            <button type="button" id="delete-button" class="danger-button hidden">Törlés</button>
+            <button type="button" id="reset-button" class="secondary-button">Új autó</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="message-area" class="panel message-panel"></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Taxi Register kliens | Fetch API, Document API, HTML5, CSS3, JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
